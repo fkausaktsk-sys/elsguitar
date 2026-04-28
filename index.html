@@ -909,6 +909,102 @@ footer {
 .fade-up.d2 { transition-delay: 0.13s; }
 .fade-up.d3 { transition-delay: 0.20s; }
 .fade-up.d4 { transition-delay: 0.27s; }
+
+/* ── GALLERY ── */
+.gallery-section {
+  background: var(--dark);
+  padding: 64px 0 72px;
+  overflow: hidden;
+}
+
+.gallery-header {
+  padding: 0 24px 32px;
+}
+
+.gallery-track-wrap {
+  position: relative;
+  overflow: hidden;
+  /* fade edges */
+
+}
+
+.gallery-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: galleryScroll 28s linear infinite;
+  cursor: grab;
+  will-change: transform;
+}
+
+.gallery-track:active {
+  cursor: grabbing;
+}
+
+.gallery-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes galleryScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.gallery-card {
+  width: 280px;
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  background: var(--darkgray);
+  cursor: pointer;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.06);
+}
+
+/* color-tinted placeholder cards */
+.gallery-card.tint-1 { background: linear-gradient(135deg, #2C2C2C 0%, #1A1A1A 100%); }
+.gallery-card.tint-2 { background: linear-gradient(135deg, #3D3000 0%, #2C2C2C 100%); }
+.gallery-card.tint-3 { background: linear-gradient(135deg, #1A1A1A 0%, #2C2A00 100%); }
+
+.gallery-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0.18;
+}
+
+.gallery-placeholder svg { flex-shrink: 0; }
+
+.gallery-placeholder span {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.gallery-section .section-tag { color: rgba(245,200,0,0.8); }
+.gallery-section .section-h   { color: #fff; font-size: 28px; margin-bottom: 0; }
+
 </style>
 </head>
 <body>
@@ -918,7 +1014,7 @@ footer {
   <a href="#" class="nav-logo">El<span>'</span>s Guitar</a>
   <ul class="nav-links">
     <li><a href="#about">소개</a></li>
-    <li><a href="#programs">프로그램</a></li>
+    <li><a href="#gallery">갤러리</a></li><li><a href="#programs">프로그램</a></li>
 
     <li><a href="#contact">전화</a></li>
   </ul>
@@ -991,6 +1087,52 @@ footer {
   <div class="about-callout fade-up d1">
     <div class="about-callout-label">알고 있나요?</div>
     <p>엘스아파트에 위치한 엘스기타의 '엘(El)'은 아파트의 LLL(Living, Loving, Leading)과 더불어, 히브리어로 유일신인 하나님을 뜻하는 엘을 가리킵니다.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <span class="section-tag fade-up">Gallery</span>
+    <h2 class="section-h fade-up d1">학원 사진</h2>
+  </div>
+  <div class="gallery-track-wrap">
+    <div class="gallery-track" id="galleryTrack">
+
+      <!-- 실제 사진 -->
+      <div class="gallery-card">
+        <img src="1.jpg" alt="El's Guitar 학원 내부 1" draggable="false">
+      </div>
+      <div class="gallery-card">
+        <img src="2.jpg" alt="El's Guitar 학원 내부 2" draggable="false">
+      </div>
+      <div class="gallery-card">
+        <img src="3.jpg" alt="El's Guitar 학원 내부 3" draggable="false">
+      </div>
+      <div class="gallery-card">  
+        <img src="4.jpg" alt="El's Guitar 학원 내부 4" draggable="false">
+      </div>
+      <div class="gallery-card">
+        <img src="5.jpg" alt="El's Guitar 학원 내부 5" draggable="false">
+      </div>
+      <div class="gallery-card">        
+        <img src="6.jpg" alt="El's Guitar 학원 내부 6" draggable="false">
+      </div>
+      <div class="gallery-card">        
+        <img src="7.jpg" alt="El's Guitar 학원 내부 7" draggable="false">
+      </div>
+      <div class="gallery-card">
+        <img src="8.jpg" alt="El's Guitar 학원 내부 8" draggable="false">
+      </div>
+      <div class="gallery-card">        
+        <img src="9.jpg" alt="El's Guitar 학원 내부 9" draggable="false">
+      </div>
+      <div class="gallery-card">        
+        <img src="10.jpg" alt="El's Guitar 학원 내부 10" draggable="false">
+      </div>     
+
+      <!-- 무한 롤링을 위한 복사본 (JS로 자동 주입됨) -->
+    </div>
   </div>
 </section>
 
@@ -1236,6 +1378,92 @@ document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
     }
   });
 })();
+
+// Gallery infinite scroll clone
+(function() {
+  const track = document.getElementById('galleryTrack');
+  if (!track) return;
+  const cards = Array.from(track.children);
+  cards.forEach(c => {
+    const clone = c.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    track.appendChild(clone);
+  });
+
+  // Swipe / drag support
+  let startX = 0, currentOffset = 0, animOffset = 0, isDragging = false;
+  const CARD_W = 280 + 14; // card width + gap
+
+  function getAnimOffset() {
+    // Read current CSS animation translateX
+    const st = window.getComputedStyle(track);
+    const mat = new DOMMatrix(st.transform);
+    return mat.m41;
+  }
+
+  function pauseAt(offset) {
+    track.style.animationPlayState = 'paused';
+    animOffset = getAnimOffset();
+    currentOffset = animOffset;
+    track.style.animation = 'none';
+    track.style.transform = `translateX(${currentOffset}px)`;
+  }
+
+  function resumeFrom(offset) {
+    // Snap to nearest card
+    const snapped = Math.round(offset / CARD_W) * CARD_W;
+    track.style.transform = `translateX(${snapped}px)`;
+    // Restart animation from this position using a negative delay trick
+    const totalWidth = track.scrollWidth / 2;
+    const progress = ((-snapped % totalWidth) + totalWidth) % totalWidth;
+    const duration = 28;
+    const delay = -(progress / totalWidth) * duration;
+    track.style.animation = '';
+    track.style.transform = '';
+    void track.offsetWidth;
+    track.style.animationPlayState = 'running';
+    track.style.animationDelay = delay + 's';
+  }
+
+  // Touch
+  track.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    pauseAt(currentOffset);
+  }, { passive: true });
+
+  track.addEventListener('touchmove', e => {
+    const dx = e.touches[0].clientX - startX;
+    currentOffset = animOffset + dx;
+    track.style.transform = `translateX(${currentOffset}px)`;
+  }, { passive: true });
+
+  track.addEventListener('touchend', () => {
+    resumeFrom(currentOffset);
+  });
+
+  // Mouse drag
+  track.addEventListener('mousedown', e => {
+    isDragging = true;
+    startX = e.clientX;
+    pauseAt(currentOffset);
+    track.style.cursor = 'grabbing';
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    currentOffset = animOffset + dx;
+    track.style.transform = `translateX(${currentOffset}px)`;
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    track.style.cursor = '';
+    resumeFrom(currentOffset);
+  });
+})();
+
 </script>
 </body>
 </html>
